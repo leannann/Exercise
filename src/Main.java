@@ -1,24 +1,16 @@
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        List<User> users = Arrays.asList(
-                new User("Andrew", 30),
-                new User("Peter", 40),
-                new User("Andrew", 30),
-                new User("Olga", 25),
-                new User("Dennis", 50),
-                new User("Anna", 45),
-                new User("Roman", 50),
-                new User("Masha", 33),
-                new User("Natasha", 50)
-        );
+        // Дан массив строк. Необходимо удалить из него все дубли,
+        // оставшиеся строки объединить в одну в порядке следования в массиве.
+        String[] arr = {"Java", "Python", "Java", "C++", "Python", "Go"};
 
-        List<User> result = UserProcessor.processUsers(users);
-        result.forEach(System.out::println);
+        Set<String> set = new LinkedHashSet<>(Arrays.asList(arr));
+
+        String result = String.join(" ", set);
+
+        System.out.println(result);
 
     }
 }
